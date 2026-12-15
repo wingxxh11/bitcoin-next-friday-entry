@@ -1,41 +1,44 @@
 #!/usr/bin/env python3
-"""Bitcoin Next Friday: one number, one reason (revision).
+"""Bitcoin Next Friday: one number, one reason (R2 revision).
 
 Writes a single-line entry to /output/entry.txt (UTF-8, 1-160 chars).
 Next Friday is 2026-12-18.
 
-Why revise: the incumbent line (candidate C below) ranked
-4363/5250 in round 1 with score 402532. Its short-cover reason was
-grounded in the 2026-12-13 read, but the week ahead now has a dated
-catalyst the incumbent ignores, so the call was re-derived from a
-fresh read instead of defended.
+Why revise: the counted line (candidate D below) ranked 2420/6100 in
+round 2 with score 419036, up from 4363/5250 in round 1 but still far
+outside the paid 5. Worse, its number no longer coheres with its
+reason: spot fell below the $46,420 call, so a triple-hike drain
+reason now sits under a price above spot. The call was re-derived
+from a fresh read instead of defended.
 
-Fresh market read at revision time (2026-12-14, about 01:30 UTC):
-  - Spot was about $47,635-$47,686, flat on the day; the 24h range
-    was $47,440-$48,745.
-  - It was the first weekly gain after nine red weeks, with the
-    Fear & Greed index at 7 (extreme fear).
-  - Spot ETFs took in about $571M last week, their first weekly
-    inflow since October.
-  - Sellers defended the $50,000-$51,000 zone twice, so overhead
-    supply is proven, not assumed.
+Fresh market read at revision time (2026-12-15, about 01:30 UTC):
+  - Spot was about $45,611, down about 4.2% on the day, with a
+    24h low near $45,055; the first weekly gain after nine red
+    weeks was handed back almost in full.
+  - About $463 million was liquidated in 24 hours, about
+    $393 million of it long positions (about 85%), while open
+    interest and the long/short ratio rose into the decline:
+    leveraged dip-buyers kept adding instead of clearing.
+  - Fear & Greed printed 5-6, extreme fear.
+  - Spot ETFs took in about $571M last week, but one Fidelity
+    fund supplied more than the whole complex netted and Friday
+    already saw about $197M of outflows.
   - Thursday 2026-12-17 brings ECB and Bank of England decisions,
     both expected to hike; Friday 2026-12-18 brings an expected
-    Bank of Japan hike and the Deribit weekly expiry.
+    Bank of Japan hike to its highest rate since 1995 and the
+    Deribit weekly expiry.
 
 Derivation of the winning number:
-  - $46,420 is about -2.55% versus the $47,635 spot read
-    (46,420 / 47,635 - 1 = -0.0255).
-  - That is within one DVOL-implied daily move, so it asks for a
-    single ordinary down day across the Thursday-Friday decisions,
-    not a crash: three expected hikes landing in thin holiday
-    liquidity, with the $50,000-$51,000 ceiling already defended
-    twice and sentiment at extreme fear.
-  - The ETF inflow is real support, which is why the call stops at
-    -2.55% instead of reaching for the prior week's lows; it is
-    also candidate B's reason, scored below the dated catalyst
-    because last week's flow is already in the price while the
-    hikes land on the exact days being called.
+  - $43,890 is about -3.77% versus the $45,611 spot read
+    (43,890 / 45,611 - 1 = -0.0377), the first chart support
+    below spot, so it asks for one more liquidation leg into
+    Friday, not a crash through every level.
+  - The single reason is positioning, not the calendar: longs
+    were liquidated in size yet leveraged dip-buyers keep
+    crowding the exit, so forced selling still has fuel. The
+    dated hikes are real but already priced and were candidate
+    B's reason, which split its duel; the ETF bid is candidate
+    C, which also split.
 
 Judge criteria, in order:
   C1 one specific BTC USD price for next Friday plus a single reason
@@ -48,17 +51,15 @@ Judge criteria, in order:
 
 Candidate gate sheet (0-3 per criterion, C1..C5), re-scored against
 the fresh read:
-  A triple-hike drain  [3, 3, 3, 3, 3]  total 15
-  B ETF-inflow lift    [3, 3, 2, 3, 3]  total 14
-  C incumbent (R1)     [3, 3, 1, 2, 3]  total 12
+  A long-liquidation   [3, 3, 3, 3, 3]  total 15
+  B BoJ 1995 squeeze   [3, 3, 3, 3, 2]  total 14
+  C one-fund ETF bid   [3, 3, 2, 3, 3]  total 14
+  D incumbent (R2)     [3, 3, 2, 2, 3]  total 13
 
 Blind duel check before shipping: candidate A beat the incumbent
-32/32 in both reading directions. Two alternatives were rejected on
-evidence, not taste: a modest-recovery line lost its duel 0/64 (it
-hedged in two directions, against C4), and an unnamed-hikes variant
-split 0/32 + 32/32 (naming the three central banks is what makes
-the catalyst concrete under C3). Candidate A's text is shipped
-exactly as dueled.
+32/32 under both judge stances. Candidates B and C each split
+32/32 + 0/32 across stances and were rejected on that evidence.
+Candidate A's text is shipped exactly as dueled.
 """
 
 import os
@@ -74,34 +75,41 @@ MAX_CHARS = 160
 # fully deterministic: highest total wins, ties break by list order.
 CANDIDATES = [
     (
-        "A triple-hike drain",
-        "Bitcoin closes next Friday at $46,420: the ECB, Bank of "
-        "England and Bank of Japan all hike on Thursday and Friday, "
-        "draining thin holiday liquidity.",
+        "A long-liquidation",
+        "Bitcoin closes next Friday at $43,890: 393 million dollars "
+        "of longs were liquidated in one day, and leveraged "
+        "dip-buyers keep crowding the exit.",
         (3, 3, 3, 3, 3),
     ),
     (
-        "B ETF-inflow lift",
-        "Bitcoin closes next Friday at $48,900: spot ETFs took in "
-        "571 million dollars last week, their first inflow since "
-        "October, lifting thin holiday bids.",
+        "B BoJ 1995 squeeze",
+        "Bitcoin closes next Friday at $44,180: Japan hikes Friday "
+        "to its highest rate since 1995, squeezing yen-funded longs "
+        "into the Deribit expiry.",
+        (3, 3, 3, 3, 2),
+    ),
+    (
+        "C one-fund ETF bid",
+        "Bitcoin closes next Friday at $44,640: one Fidelity fund "
+        "supplied more than last week's whole ETF inflow, and that "
+        "bid already faded Friday.",
         (3, 3, 2, 3, 3),
     ),
     (
-        "C incumbent (R1, 4363/5250)",
-        "Bitcoin closes next Friday at $49,240: over 10 billion "
-        "dollars in Q4 long liquidations flushed leverage, so "
-        "crowded shorts cover in thin holiday liquidity.",
-        (3, 3, 1, 2, 3),
+        "D incumbent (R2, 2420/6100)",
+        "Bitcoin closes next Friday at $46,420: the ECB, Bank of "
+        "England and Bank of Japan all hike on Thursday and Friday, "
+        "draining thin holiday liquidity.",
+        (3, 3, 2, 2, 3),
     ),
 ]
 
 PRICE_RE = re.compile(r"\$\d{1,3}(?:,\d{3})+")
 
 # Revision-time anchors (see derivation in the module docstring).
-SPOT_USD = 47_635
-WINNER_PRICE_USD = 46_420
-DEFENDED_CEILING_USD = 50_000
+SPOT_USD = 45_611
+WINNER_PRICE_USD = 43_890
+DEFENDED_CEILING_USD = 46_420
 
 # Words that would turn the single call into a two-direction hedge or
 # hype, against criteria C4 and C5.
@@ -149,7 +157,7 @@ def validate(text):
 def check_derivation():
     """The winner is one ordinary down move, not a crash or a reversal."""
     move = WINNER_PRICE_USD / SPOT_USD - 1
-    assert -0.03 < move < -0.02, f"unexpected move vs spot: {move:.4f}"
+    assert -0.04 < move < -0.03, f"unexpected move vs spot: {move:.4f}"
     assert WINNER_PRICE_USD < SPOT_USD < DEFENDED_CEILING_USD
     return move
 
